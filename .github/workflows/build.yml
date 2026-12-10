@@ -21,6 +21,8 @@ jobs:
           npx cap add android
           npx cap sync android
       - run: |
+          mkdir -p assets
+          cp icon.png assets/icon.png 2>/dev/null || true
           npm install --no-save @capacitor/assets
           npx capacitor-assets generate --android --iconBackgroundColor '#1a1040' --iconBackgroundColorDark '#1a1040'
       - run: |
@@ -29,5 +31,5 @@ jobs:
           ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: play-world-android-apk
+          name: play-world-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
